@@ -15,14 +15,16 @@
 ![Cornerstone](https://img.shields.io/badge/Cornerstone.js-DICOM-1e293b)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38bdf8?logo=tailwindcss&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-222?logo=github)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 
-![Visor con una serie de TAC de tórax: barra de cortes a la derecha y overlay DICOM en las esquinas](docs/img/serie.png)
+![Visor con una serie de TAC de tórax: barra de cortes a la derecha y overlay DICOM en las esquinas](docs/capturas/serie.png)
 
 </div>
 
 ---
 
 ## Índice
+- [Problema que resuelve](#problema-que-resuelve)
 - [Qué hace](#qué-hace)
 - [Capturas](#capturas)
 - [Arquitectura](#arquitectura)
@@ -34,6 +36,17 @@
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Hoja de ruta](#hoja-de-ruta)
 - [Aviso](#aviso)
+- [Autor, licencia y uso de IA](#autor-licencia-y-uso-de-ia)
+- [English summary](#english-summary)
+
+## Problema que resuelve
+
+Los estudiantes de ciencias de la salud (medicina, tecnología médica, enfermería) necesitan practicar la lectura de imágenes radiológicas, pero los PACS de los hospitales no están a su alcance: son sistemas cerrados y con datos de pacientes reales.
+
+PACS Web les da un banco de **casos clínicos anonimizados** que se abre en cualquier navegador, sin instalar nada, y permite a los **docentes** subir casos nuevos de forma segura.
+
+> **Demo:** https://arrobaaas.github.io/Web_Dicom_Medical/ — la lectura es pública; subir casos requiere una cuenta de docente.
+> El backend usa el plan gratuito de Supabase, que pausa el proyecto tras un periodo sin uso: si la lista de casos no carga, el proyecto está en pausa.
 
 ## Qué hace
 
@@ -53,9 +66,9 @@ Un PACS (*Picture Archiving and Communication System*) es el sistema con el que 
 
 ## Capturas
 
-| Preset de ventana «hueso» sobre un TAC craneal | Alta de un caso con una serie de 29 cortes |
+| Serie de TAC de tórax (caso de Pancoast), corte 8 de 29 | Alta de un caso con una serie de 29 cortes |
 |:---:|:---:|
-| ![Visor con preset de hueso](docs/img/cerebro.png) | ![Formulario de nuevo caso con validación DICOM](docs/img/subida.png) |
+| ![Visor con un corte axial de TAC de tórax y el overlay DICOM](docs/capturas/visor.png) | ![Formulario de nuevo caso con validación DICOM](docs/capturas/subida.png) |
 
 ## Arquitectura
 
@@ -203,13 +216,23 @@ La app en sí no necesita Node: es HTML, CSS y JS servidos tal cual. Node solo h
 ├── scripts/descargar-vendor.sh  # Descarga reproducible de las librerías del visor
 ├── .github/workflows/ci.yml     # Lint + tests en cada push / PR
 ├── package.json                 # Solo herramientas de desarrollo (Vitest, ESLint)
-└── docs/img/                    # Capturas del README
+└── docs/capturas/               # Capturas del README
 ```
 
 ## Hoja de ruta
 
+**Hecho**
+
+- [x] Modelo de datos en PostgreSQL con Row Level Security y bucket privado (`supabase/schema.sql`).
+- [x] Arquitectura POO con inyección de dependencias (`PatientModel`, `SupabaseRepository`, `DicomViewerEngine`, `AppUIController`…).
+- [x] Visor DICOM con Cornerstone: series, ventana/nivel con presets en UH, zoom, desplazamiento y overlay.
+- [x] Inicio de sesión de docentes y alta de casos con validación del archivo DICOM y aviso de datos identificativos.
+- [x] Despliegue en GitHub Pages con versionado de caché.
 - [x] Tests unitarios y de UI (Vitest + jsdom) con dobles de Supabase y Cornerstone.
 - [x] Integración continua con GitHub Actions: lint y tests en cada push.
+
+**Pendiente**
+
 - [ ] Tests end-to-end (Playwright) contra la app desplegada.
 - [ ] Migrar a **Cornerstone3D**, el sucesor mantenido de Cornerstone, y añadir reconstrucción multiplanar (MPR).
 - [ ] Herramientas de medición: distancia, ángulo y ROI con densidad media en UH.
@@ -220,10 +243,17 @@ La app en sí no necesita Node: es HTML, CSS y JS servidos tal cual. Node solo h
 
 Proyecto **educativo**. No es un dispositivo médico ni debe usarse para diagnóstico. Todos los estudios deben estar **anonimizados**: nunca subas imágenes con datos de pacientes reales.
 
----
+## Autor, licencia y uso de IA
 
-<div align="center">
+Proyecto personal de **Nicolás Reyes Orellana** ([@arrobaaas](https://github.com/arrobaaas)), estudiante de Ingeniería Civil en Computación e Informática en la Universidad Mayor. Portafolio: https://arrobaaas.github.io
 
-Desarrollado por **[@arrobaaas](https://github.com/arrobaaas)**
+Código bajo licencia [MIT](LICENSE). Las librerías de `js/vendor/` conservan sus propias licencias.
 
-</div>
+Usé **Claude Code** como asistente de programación en partes del desarrollo, los tests y la documentación. Revisé, probé y entendí cada cambio antes de integrarlo.
+
+## English summary
+
+**PACS Web** is an educational web app for health-science students to browse anonymized clinical cases and view DICOM medical images (CT series, window/level presets in Hounsfield units, zoom/pan, DICOM overlay) directly in the browser.
+It is a static site on GitHub Pages backed by Supabase (PostgreSQL with Row Level Security, private Storage with signed URLs, and Auth for teachers).
+The code follows an OOP design with dependency injection and is covered by **81 tests (Vitest + jsdom, ~89 % line coverage)** that run on every push with GitHub Actions.
+Live demo: https://arrobaaas.github.io/Web_Dicom_Medical/
