@@ -98,25 +98,13 @@ CREATE POLICY "dicom_delete" ON storage.objects
     USING (bucket_id = 'dicom');
 
 -- ============================================================
--- 6. Caso de prueba 1: corte suelto (Fase 4)
---    IMPORTANTE: el archivo debe subirse a mano en
---    Supabase -> Storage -> bucket 'dicom' con EXACTAMENTE este nombre:
---    pac-001.dcm
---    ON CONFLICT evita duplicados si re-ejecutas el script.
+-- 6. Caso de prueba 1 (PAC-001, TAC de cerebro): retirado.
+--    Su archivo (pac-001.dcm) se perdió al cambiar de proyecto de Supabase.
+--    Este DELETE limpia la fila en bases creadas con versiones anteriores
+--    del script, para que la demo no muestre un caso sin imagen.
 -- ============================================================
-INSERT INTO public.pacientes
-    (paciente_id_anonimo, modalidad, patologia, descripcion_clinica, archivo_dicom_path)
-VALUES
-    ('PAC-001', 'TAC', 'TAC de cerebro (muestra)',
-     'Corte axial de TAC craneal sin contraste. Caso de muestra para practicar ventanas (cerebro / hueso).',
-     'pac-001.dcm')
--- DO UPDATE: si la fila ya existía con otros datos, se corrigen para que
--- coincidan con el archivo real (un TAC de cerebro).
-ON CONFLICT (paciente_id_anonimo) DO UPDATE SET
-    modalidad           = EXCLUDED.modalidad,
-    patologia           = EXCLUDED.patologia,
-    descripcion_clinica = EXCLUDED.descripcion_clinica,
-    archivo_dicom_path  = EXCLUDED.archivo_dicom_path;
+DELETE FROM public.pacientes
+WHERE paciente_id_anonimo = 'PAC-001' AND archivo_dicom_path = 'pac-001.dcm';
 
 -- ============================================================
 -- 7. Caso de prueba 2: serie / volumen (tumor de Pancoast, 29 cortes)
