@@ -15,18 +15,18 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
 // Clases de dominio, repositorio, visor y UI
 // (?v= debe coincidir con el de index.html: ver comentario allí)
-import PatientModel from './patient-model.js?v=2026.10.28-3';
-import SupabaseRepository from './supabase-repository.js?v=2026.10.28-3';
-import AppUIController from './app-ui-controller.js?v=2026.10.28-3';
-import DicomViewerEngine from './dicom-viewer-engine.js?v=2026.10.28-3';
-import AuthService from './auth-service.js?v=2026.10.28-3';
-import CaseFormController from './case-form-controller.js?v=2026.10.28-3';
+import PatientModel from './patient-model.js?v=2026.12.03-1';
+import SupabaseRepository from './supabase-repository.js?v=2026.12.03-1';
+import AppUIController from './app-ui-controller.js?v=2026.12.03-1';
+import DicomViewerEngine from './dicom-viewer-engine.js?v=2026.12.03-1';
+import AuthService from './auth-service.js?v=2026.12.03-1';
+import CaseFormController from './case-form-controller.js?v=2026.12.03-1';
 
-// Configuración de Supabase (proyecto: fbkasxnzaaedcatuimgt)
+// Configuración de Supabase (proyecto: ttoodupbdgjsaqnncvro)
 // La anon key está pensada para ser pública: lo que protege tus datos son las
 // políticas RLS (supabase/schema.sql), no ocultar esta clave.
-const SUPABASE_URL = 'https://fbkasxnzaaedcatuimgt.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZia2FzeG56YWFlZGNhdHVpbWd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMjYwMzQsImV4cCI6MjEwODgwMjAzNH0.9qWPttSqv78pP116TzGJ2ybRC3dbZxVhoyjIBSQfZOg';
+const SUPABASE_URL = 'https://ttoodupbdgjsaqnncvro.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0b29kdXBiZGdqc2Fxbm5jdnJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzE1MjgsImV4cCI6MjExMTkwNzUyOH0.P3atEUvjNfBXzTIzrvXiuUscMLHvjGrRSHj5FuVlhBI';
 
 // OJO: el orden correcto es (URL, KEY). Antes estaban invertidos.
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
