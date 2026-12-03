@@ -178,7 +178,7 @@ La app en sí no necesita Node: es HTML, CSS y JS servidos tal cual. Node solo h
 **Configurar tu propio Supabase:**
 1. Cambia `SUPABASE_URL` y `SUPABASE_ANON_KEY` en `js/main.js`.
 2. En *SQL Editor*, ejecuta [`supabase/schema.sql`](supabase/schema.sql) completo. Crea la tabla, las políticas, el bucket y los casos de ejemplo.
-3. Sube los archivos de ejemplo al bucket `dicom`: `pac-001.dcm` en la raíz y la serie en `casos/pancoast/`.
+3. Sube la serie de ejemplo (29 cortes DICOM anonimizados, no incluidos en el repositorio) al bucket `dicom`, en la carpeta `casos/pancoast/`.
 4. *Authentication → Users → Add user* para crear una cuenta de docente. Después, en *Sign In / Providers*, desactiva **Allow new users to sign up**.
 
 **Publicar:** cada push a `main` se despliega en GitHub Pages. Si cambias CSS o JS, sube el valor de `?v=` en `index.html` y en los `import` de `js/main.js`.
